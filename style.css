@@ -1,0 +1,206 @@
+:root {
+  --fondo: #eef2f7;
+  --marco: #ffffff;
+  --texto: #0f172a;
+  --suave: #64748b;
+  --borde: #dbe2ea;
+  --finde-fondo: #fff3b0;
+  --finde-borde: #facc15;
+  --hoy-borde: #e11d48;
+  --hoy-fondo: #fff1f2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+/* Contenedor estrictamente vertical estilo móvil */
+.app-movil {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: var(--fondo);
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+}
+
+.panel-calendario {
+  flex: 1;
+  background: var(--marco);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 0.75rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.mes-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.mes-barra h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.acciones-derecha {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-flecha {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 1px solid var(--borde);
+  background: #f8fafc;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-hoy {
+  background: var(--hoy-borde);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.semana-cabecera {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--suave);
+  margin-bottom: 0.35rem;
+}
+
+.sab-letra {
+  color: #b45309;
+}
+
+.grid-movil {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+/* Celda vertical */
+.dia-celda {
+  position: relative;
+  min-height: 94px;
+  border-radius: 10px;
+  border: 1.5px solid var(--borde);
+  background: #ffffff;
+  padding: 0.22rem 0.14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.dia-celda.vacia {
+  border: none;
+  background: transparent;
+}
+
+/* Sábado y Domingo comparten el estilo de fin de semana */
+.dia-celda.finde {
+  background: var(--finde-fondo);
+  border-color: var(--finde-borde);
+}
+
+/* Resalte especial del día de hoy (9 de diciembre de 2026) */
+.dia-celda.es-hoy {
+  background: var(--hoy-fondo);
+  border: 2.5px solid var(--hoy-borde);
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+}
+
+.dia-celda.es-hoy .dia-numero {
+  background: var(--hoy-borde);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.06rem 0.36rem;
+}
+
+.dia-numero {
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.14rem;
+}
+
+/* Columna vertical de 4 franjas de arriba hacia abajo con nombre dentro */
+.columnas-verticales {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.franja-barra {
+  flex: 1;
+  width: 100%;
+  min-height: 16px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bloque para Sábado y Domingo (misma persona todo el finde) */
+.finde-rotacion-tag {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.2rem 0.12rem;
+  border-radius: 6px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calendario</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-movil">
+    <section class="panel-calendario">
+      <div class="mes-barra">
+        <button id="prevMes" class="btn-flecha" type="button" aria-label="Mes anterior">&#8592;</button>
+        <h1 id="tituloMes">Diciembre 2026</h1>
+        <div class="acciones-derecha">
+          <button id="btnHoy" class="btn-hoy" type="button">Hoy</button>
+          <button id="nextMes" class="btn-flecha" type="button" aria-label="Mes siguiente">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="semana-cabecera">
+        <span>L</span>
+        <span>M</span>
+        <span>X</span>
+        <span>J</span>
+        <span>V</span>
+        <span class="sab-letra">S</span>
+        <span class="sab-letra">D</span>
+      </div>
+
+      <div id="gridCalendario" class="grid-movil"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
